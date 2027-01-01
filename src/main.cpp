@@ -31,8 +31,11 @@ class $modify(FakeModLayer, LevelInfoLayer) {
             g_rate.origEpic = m_level->m_isEpic;
         }
 
+                auto starSpr = CircleButtonSprite::createWithSpriteFrameName(
+            "GJ_starsIcon_001.png", 1.15f, CircleBaseColor::Cyan, CircleBaseSize::Medium
+        );
         auto sendBtn = CCMenuItemSpriteExtra::create(
-            CCSprite::createWithSpriteFrameName("GJ_rateBtn2_001.png"),
+            starSpr,
             this, menu_selector(FakeModLayer::onOpenPopup)
         );
         sendBtn->setID("fake-mod-btn"_spr);
