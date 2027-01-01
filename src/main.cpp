@@ -41,7 +41,7 @@ class $modify(FakeModLevelInfoLayer, LevelInfoLayer) {
         }
 
         // Botao oficial azul com estrela amarela (GJ_rateBtn_001.png)
-        auto btnSpr = CCSprite::createWithSpriteFrameName("GJ_rateBtn_001.png");
+        auto btnSpr = CCSprite::createWithSpriteFrameName("GJ_rateBtn2_001.png");
         if (!btnSpr) {
             btnSpr = CircleButtonSprite::createWithSpriteFrameName(
                 "GJ_starsIcon_001.png", 1.f, CircleBaseColor::Cyan, CircleBaseSize::Medium
