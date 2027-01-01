@@ -148,7 +148,7 @@ class $modify(FakeModLevelInfoLayer, LevelInfoLayer) {
             );
         }
 
-        GameSoundManager::sharedManager()->playEffect("chest07.ogg");
+        FMODAudioEngine::sharedEngine()->playEffect("chest07.ogg");
         Notification::create("Level Rated!", NotificationIcon::Success)->show();
     }
 
