@@ -10,7 +10,9 @@
 	"name": "Fake Mod Request",
 	"version": "v1.0.0",
 	"developer": "GD17MSeven",
-	"description": "Simulates a fake Moderator level request/send popup in Geometry Dash!",
+	"description": "Opens a realistic Moderator level suggestion popup with 10-second delayed rating and Undo support!",
+	"repository": "https://github.com",
+	"tags": ["interface", "joke", "customization"],
 	"dependencies": {
 		"geode.node-ids": ">=v1.25.1"
 	}
