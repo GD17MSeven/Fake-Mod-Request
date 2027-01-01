@@ -4,16 +4,17 @@
 
 using namespace geode::prelude;
 
-// Abre a janela oficial de Rate/Send dos Moderadores
 class $modify(FakeModLevelInfoLayer, LevelInfoLayer) {
     bool init(GJGameLevel* level, bool challenge) {
         if (!LevelInfoLayer::init(level, challenge)) return false;
 
-        auto modSpr = CCSprite::createWithSpriteFrameName("modBadge_01_001.png");
-        if (!modSpr) {
-            modSpr = CCSprite::createWithSpriteFrameName("GJ_starsIcon_001.png");
+        // Usa a textura oficial do botao de Rate/Mod do proprio Geometry Dash
+        auto btnSpr = CCSprite::createWithSpriteFrameName("GJ_rateBtn_001.png");
+        if (!btnSpr) {
+            btnSpr = CircleButtonSprite::createWithSpriteFrameName(
+                "GJ_starsIcon_001.png", 1.f, CircleBaseColor::Cyan, CircleBaseSize::Medium
+            );
         }
-        auto btnSpr = CircleButtonSprite::create(modSpr, CircleBaseColor::Green, CircleBaseSize::Medium);
 
         auto sendBtn = CCMenuItemSpriteExtra::create(
             btnSpr,
@@ -36,7 +37,6 @@ class $modify(FakeModLevelInfoLayer, LevelInfoLayer) {
     }
 };
 
-// Intercepta o botao Submit da janela oficial para simular o envio sem dar erro de servidor
 class $modify(FakeRateLevelLayer, RateLevelLayer) {
     void onRate(CCObject* sender) {
         this->onClose(nullptr);
